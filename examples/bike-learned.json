@@ -1,0 +1,202 @@
+{
+  "priority": [
+    {
+      "if": "true",
+      "multiply_by": "bike_priority"
+    },
+    {
+      "if": "bike_network == INTERNATIONAL || bike_network == NATIONAL",
+      "multiply_by": "1.4"
+    },
+    {
+      "else_if": "bike_network == REGIONAL || bike_network == LOCAL",
+      "multiply_by": "1.2"
+    },
+    {
+      "if": "road_environment == FERRY",
+      "multiply_by": "0.5"
+    },
+    {
+      "if": "mtb_rating > 2",
+      "multiply_by": "0"
+    },
+    {
+      "if": "hike_rating > 1",
+      "multiply_by": "0"
+    },
+    {
+      "if": "bike_road_access == NO",
+      "multiply_by": "0"
+    },
+    {
+      "if": "!bike_access && (!backward_bike_access || roundabout)",
+      "multiply_by": "0"
+    },
+    {
+      "else_if": "!bike_access && backward_bike_access",
+      "multiply_by": "0.2"
+    }
+  ],
+  "speed": [
+    {
+      "if": "true",
+      "limit_to": "34"
+    },
+    {
+      "if": "road_environment == FERRY",
+      "limit_to": "ferry_speed"
+    },
+    {
+      "else_if": "road_class == TERTIARY && surface == ASPHALT && average_slope >= -2 && average_slope < 2",
+      "limit_to": "26"
+    },
+    {
+      "else_if": "road_class == SECONDARY && surface == ASPHALT && average_slope >= -2 && average_slope < 2",
+      "limit_to": "27"
+    },
+    {
+      "else_if": "road_class == CYCLEWAY && surface == ASPHALT && average_slope >= -2 && average_slope < 2",
+      "limit_to": "25"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GROUND && average_slope >= -2 && average_slope < 2",
+      "limit_to": "11"
+    },
+    {
+      "else_if": "road_class == RESIDENTIAL && surface == ASPHALT && average_slope >= -2 && average_slope < 2",
+      "limit_to": "22"
+    },
+    {
+      "else_if": "road_class == CYCLEWAY && surface == ASPHALT && average_slope < -6",
+      "limit_to": "31"
+    },
+    {
+      "else_if": "road_class == SECONDARY && surface == ASPHALT && average_slope >= -6 && average_slope < -2",
+      "limit_to": "30"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GRAVEL && average_slope >= -2 && average_slope < 2",
+      "limit_to": "16"
+    },
+    {
+      "else_if": "road_class == TERTIARY && surface == ASPHALT && average_slope < -6",
+      "limit_to": "32"
+    },
+    {
+      "else_if": "road_class == TERTIARY && surface == ASPHALT && average_slope >= -6 && average_slope < -2",
+      "limit_to": "29"
+    },
+    {
+      "else_if": "road_class == CYCLEWAY && surface == ASPHALT && average_slope >= -6 && average_slope < -2",
+      "limit_to": "28"
+    },
+    {
+      "else_if": "road_class == RESIDENTIAL && surface == ASPHALT && average_slope >= -6 && average_slope < -2",
+      "limit_to": "24.5"
+    },
+    {
+      "else_if": "road_class == SECONDARY && surface == ASPHALT && average_slope < -6",
+      "limit_to": "33.5"
+    },
+    {
+      "else_if": "road_class == RESIDENTIAL && surface == ASPHALT && average_slope < -6",
+      "limit_to": "27.5"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GROUND && average_slope < -6",
+      "limit_to": "13.5"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GROUND && average_slope >= -6 && average_slope < -2",
+      "limit_to": "12"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GRAVEL && average_slope < -6",
+      "limit_to": "20"
+    },
+    {
+      "else_if": "road_class == SECONDARY && surface == ASPHALT && average_slope >= 2 && average_slope < 5",
+      "limit_to": "21.5"
+    },
+    {
+      "else_if": "road_class == CYCLEWAY && surface == ASPHALT && average_slope >= 2 && average_slope < 5",
+      "limit_to": "19.5"
+    },
+    {
+      "else_if": "road_class == TERTIARY && surface == ASPHALT && average_slope >= 2 && average_slope < 5",
+      "limit_to": "20.5"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GROUND && average_slope >= 2 && average_slope < 5",
+      "limit_to": "8.5"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GRAVEL && average_slope >= -6 && average_slope < -2",
+      "limit_to": "18"
+    },
+    {
+      "else_if": "road_class == RESIDENTIAL && surface == ASPHALT && average_slope >= 2 && average_slope < 5",
+      "limit_to": "17.5"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GROUND && average_slope >= 5 && average_slope < 9",
+      "limit_to": "6.5"
+    },
+    {
+      "else_if": "road_class == TERTIARY && surface == ASPHALT && average_slope >= 5 && average_slope < 9",
+      "limit_to": "15"
+    },
+    {
+      "else_if": "road_class == SECONDARY && surface == ASPHALT && average_slope >= 5 && average_slope < 9",
+      "limit_to": "15.5"
+    },
+    {
+      "else_if": "road_class == CYCLEWAY && surface == ASPHALT && average_slope >= 5 && average_slope < 9",
+      "limit_to": "14.5"
+    },
+    {
+      "else_if": "road_class == RESIDENTIAL && surface == ASPHALT && average_slope >= 5 && average_slope < 9",
+      "limit_to": "13"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GRAVEL && average_slope >= 2 && average_slope < 5",
+      "limit_to": "12.5"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GRAVEL && average_slope >= 5 && average_slope < 9",
+      "limit_to": "9.5"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GROUND && average_slope >= 9",
+      "limit_to": "4"
+    },
+    {
+      "else_if": "road_class == SECONDARY && surface == ASPHALT && average_slope >= 9",
+      "limit_to": "6"
+    },
+    {
+      "else_if": "road_class == RESIDENTIAL && surface == ASPHALT && average_slope >= 9",
+      "limit_to": "5"
+    },
+    {
+      "else_if": "road_class == CYCLEWAY && surface == ASPHALT && average_slope >= 9",
+      "limit_to": "5.5"
+    },
+    {
+      "else_if": "road_class == TERTIARY && surface == ASPHALT && average_slope >= 9",
+      "limit_to": "6"
+    },
+    {
+      "else_if": "(road_class == PATH || road_class == TRACK) && surface == GRAVEL && average_slope >= 9",
+      "limit_to": "4"
+    },
+    {
+      "else": "",
+      "limit_to": "17"
+    },
+    {
+      "if": "!bike_access && backward_bike_access",
+      "limit_to": "6"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# GraphHopper 12 (master) server config for routing with the LEARNED bike
+# speed model. Use with:
+#
+#   java -jar graphhopper-web-*.jar server config/config-bike-learned.yml
+#
+# The learned custom model (data/out/bike-learned.json) must be visible to
+# GraphHopper. Easiest: copy it into a `custom_models/` folder next to where you
+# launch the server, or point `custom_models.directory` at its folder.
+
+graphhopper:
+  datareader.file: region.osm.pbf
+  graph.location: graph-cache
+
+  # Elevation is required for the average_slope encoded value the speed model
+  # buckets on. Drop these two lines only if you trained a no-slope model.
+  graph.elevation.provider: srtm
+  graph.elevation.cache_dir: graph-cache/elevation
+
+  # Every encoded value referenced by bike-learned.json (priority + speed) must
+  # be imported into the graph, otherwise the profile fails to load.
+  graph.encoded_values: road_class,surface,road_environment,average_slope,get_off_bike,bike_access,bike_priority,bike_average_speed,bike_road_access,bike_network,mtb_rating,hike_rating,roundabout,ferry_speed
+
+  custom_models.directory: custom_models
+
+  profiles:
+    - name: bike_learned
+      custom_model_files: [bike-learned.json]
+
+  # Optional speed-up; safe to leave commented while iterating on the model.
+  # profiles_ch:
+  #   - profile: bike_learned
+
+server:
+  application_connectors:
+    - type: http
+      port: 8989
+  admin_connectors:
+    - type: http
+      port: 8990

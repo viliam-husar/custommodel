@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# Java
+java-extractor/target/
+
+# GraphHopper graph cache & elevation tiles
+graph-cache/
+*.osm.pbf
+
+# Local data: your rides and generated outputs (keep dirs, ignore contents)
+data/gpx/*
+data/out/*
+!data/gpx/.gitkeep
+!data/out/.gitkeep
